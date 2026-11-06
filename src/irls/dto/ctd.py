@@ -45,7 +45,7 @@ class CTDSensorReadingDTO(BaseModel):
     )
     temperature: float = Field(..., description="Water temperature (°C)")
     conductivity: float = Field(..., description="Electrical conductivity (S/m or mS/cm)")
-    pressure: float = Field(..., ge=0, description="Water pressure (dbar)")
+    pressure: float = Field(..., ge=-10, description="Water pressure (dbar)")
 
     # Standard optional fields
     salinity: Optional[float] = Field(None, ge=0, description="Practical salinity (PSU)")
