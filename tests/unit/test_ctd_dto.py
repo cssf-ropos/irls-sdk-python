@@ -62,13 +62,13 @@ def test_ctd_reading_with_extra_measurements():
     assert reading.extra_measurements[0].unit == "micrograms_per_litre"
 
 
-def test_ctd_reading_negative_pressure_rejected():
+def test_ctd_reading_pressure_below_minus_10_rejected():
     with pytest.raises(ValidationError) as exc_info:
         CTDSensorReadingDTO(
             recorded_at=datetime.now(timezone.utc),
             temperature=4.82,
             conductivity=3.12,
-            pressure=-1.0,
+            pressure=-10.5,
         )
 
     assert "pressure" in str(exc_info.value)
@@ -91,6 +91,14 @@ def test_extra_measurement_invalid_unit():
         ExtraMeasurementDTO(name="foo", value=1.0, unit="not_a_real_unit")
 
     assert "unit" in str(exc_info.value)
+
+
+@pytest.mark.parametrize("unit", ["millivolts", "volts"])
+def test_extra_measurement_voltage_units(unit: str):
+    measurement = ExtraMeasurementDTO(name="orp", value=215.4, unit=unit)
+
+    assert measurement.unit == unit
+    assert measurement.model_dump(mode="json")["unit"] == unit
 
 
 def test_ctd_reading_json_serialization():

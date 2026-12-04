@@ -73,6 +73,23 @@ def test_ctd_reading_with_extra_measurements_is_stored(client: IRLSClient) -> No
     assert response.id > 0
 
 
+def test_ctd_reading_with_voltage_extra_measurements_is_stored(client: IRLSClient) -> None:
+    reading = CTDSensorReadingDTO(
+        recorded_at=datetime.now(timezone.utc),
+        temperature=4.82,
+        conductivity=3.12,
+        pressure=512.5,
+        extra_measurements=[
+            ExtraMeasurementDTO(name="orp", value=215.4, unit="millivolts"),
+            ExtraMeasurementDTO(name="v1", value=2.5, unit="volts"),
+        ],
+    )
+
+    response = client.ctd.send(sensor_slug="ctd", data=reading)
+
+    assert response.id > 0
+
+
 def test_unknown_sensor_raises_not_found(client: IRLSClient) -> None:
     with pytest.raises(SensorNotFoundError):
         client.position.send(sensor_slug="no-such-sensor", data=position())
