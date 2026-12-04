@@ -10,7 +10,6 @@ class ScientificUnit(StrEnum):
     KELVIN = "kelvin"
     # Conductivity
     SIEMENS_PER_METER = "siemens_per_meter"
-    MILLISIEMENS_PER_CENTIMETRE = "millisiemens_per_centimetre"
     # Pressure
     DECIBAR = "decibar"
     BAR = "bar"
