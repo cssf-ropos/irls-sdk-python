@@ -121,7 +121,7 @@ reading = CTDSensorReadingDTO(
 response = client.ctd.send(sensor_slug="ctd", data=reading)
 ```
 
-An extra measurement's `unit` must be one of the `ScientificUnit` values (`from irls.dto import ScientificUnit`).
+An extra measurement's `unit` must be one of the `ScientificUnit` values (`from irls.dto import ScientificUnit`). Analog channels use `millivolts` (e.g. ORP) or, when left unscaled, `volts`.
 
 ### Async Client
 

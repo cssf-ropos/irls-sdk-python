@@ -35,6 +35,9 @@ class ScientificUnit(StrEnum):
     MICROGRAMS_PER_LITRE = "micrograms_per_litre"
     RELATIVE_FLUORESCENCE_UNITS = "relative_fluorescence_units"
     MICROMOL_PHOTONS_PER_M2_PER_S = "micromol_photons_per_m2_per_s"
+    # Voltage
+    MILLIVOLTS = "millivolts"
+    VOLTS = "volts"
     # Dimensionless
     PH = "ph"
     PERCENT = "percent"
