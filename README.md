@@ -121,7 +121,7 @@ reading = CTDSensorReadingDTO(
 response = client.ctd.send(sensor_slug="ctd", data=reading)
 ```
 
-An extra measurement's `unit` must be one of the `ScientificUnit` values (`from irls.dto import ScientificUnit`).
+An extra measurement's `unit` must be one of the `ScientificUnit` values (`from irls.dto import ScientificUnit`). Analog channels use `millivolts` (e.g. ORP) or, when left unscaled, `volts`.
 
 ### Async Client
 
@@ -241,8 +241,12 @@ Position readings are sent in the coordinate system configured on the sensor in 
 |-------|------|-------|-------------|
 | `recorded_at` | datetime | - | Timestamp when reading was recorded (UTC) |
 | `temperature` | float | - | Water temperature (°C) |
-| `conductivity` | float | - | Electrical conductivity (S/m or mS/cm) |
-| `pressure` | float | ≥ 0 | Water pressure (dbar) |
+| `conductivity` | float | - | Electrical conductivity (S/m only) |
+| `pressure` | float | ≥ −10 | Water pressure (dbar) |
+
+`conductivity` must be in S/m: convert mS/cm readings (e.g. from an AML CTD) by dividing by 10.
+`pressure` may be slightly negative, because a CTD on deck reads a little below zero; the API
+accepts down to −10 dbar so those readings aren't rejected.
 
 #### Optional Fields
 
