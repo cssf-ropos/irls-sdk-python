@@ -241,8 +241,12 @@ Position readings are sent in the coordinate system configured on the sensor in 
 |-------|------|-------|-------------|
 | `recorded_at` | datetime | - | Timestamp when reading was recorded (UTC) |
 | `temperature` | float | - | Water temperature (°C) |
-| `conductivity` | float | - | Electrical conductivity (S/m or mS/cm) |
-| `pressure` | float | ≥ 0 | Water pressure (dbar) |
+| `conductivity` | float | - | Electrical conductivity (S/m only) |
+| `pressure` | float | ≥ −10 | Water pressure (dbar) |
+
+`conductivity` must be in S/m: convert mS/cm readings (e.g. from an AML CTD) by dividing by 10.
+`pressure` may be slightly negative, because a CTD on deck reads a little below zero; the API
+accepts down to −10 dbar so those readings aren't rejected.
 
 #### Optional Fields
 

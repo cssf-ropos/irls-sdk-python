@@ -62,6 +62,19 @@ def test_ctd_reading_with_extra_measurements():
     assert reading.extra_measurements[0].unit == "micrograms_per_litre"
 
 
+@pytest.mark.parametrize("pressure", [-0.05, -1.0, -10.0])
+def test_ctd_reading_small_negative_pressure_accepted(pressure):
+    # On deck a CTD reads slightly negative; those readings must still go through.
+    reading = CTDSensorReadingDTO(
+        recorded_at=datetime.now(timezone.utc),
+        temperature=4.82,
+        conductivity=3.12,
+        pressure=pressure,
+    )
+
+    assert reading.pressure == pressure
+
+
 def test_ctd_reading_pressure_below_minus_10_rejected():
     with pytest.raises(ValidationError) as exc_info:
         CTDSensorReadingDTO(
@@ -72,6 +85,12 @@ def test_ctd_reading_pressure_below_minus_10_rejected():
         )
 
     assert "pressure" in str(exc_info.value)
+
+
+def test_extra_measurement_rejects_millisiemens_per_centimetre():
+    # Conductivity is S/m only; the API no longer accepts mS/cm.
+    with pytest.raises(ValidationError):
+        ExtraMeasurementDTO(name="conductivity_2", value=35.0, unit="millisiemens_per_centimetre")
 
 
 def test_ctd_reading_missing_required_fields():
